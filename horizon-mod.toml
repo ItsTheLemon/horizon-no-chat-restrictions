@@ -1,0 +1,42 @@
+id = "nochatrestrictions"
+name = "No Chat Restrictions"
+version = "1.4.0-horizon.1"
+authors = ["Aizistral (original)", "ItsTheLemon (Horizon port)"]
+license = "WTFPL"
+# A native mod: Rust in src/, compiled by the launcher against the game build [native] pins, beside data/ and assets/.
+api = "0.2"
+side = "client"
+capabilities = ["registries"]
+ported_from = { id = "nochatrestrictions", version = "Fabric-MC26.3-v1.4.0", license = "WTFPL", url = "https://github.com/Aizistral-Studios/No-Chat-Restrictions" }
+description = "Lets you use chat and multiplayer even if your Microsoft account settings switch them off. Unofficial Horizon port of No Chat Restrictions by Aizistral, https://github.com/Aizistral-Studios/No-Chat-Restrictions."
+credits = "Original mod: No Chat Restrictions by Aizistral, https://modrinth.com/mod/no-chat-restrictions"
+homepage = "https://github.com/ItsTheLemon/horizon-no-chat-restrictions"
+
+[native]
+game = "26.4.1"
+horizon = "ee172b7b26ebc080a62d0914363e5e3c4de68c84"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+# MixinMinecraft.onCreateUserApi + onGetUserProperties + onCheckNameBan. Horizon keeps the fetched
+# `UserProperties` (`Minecraft.userProperties`) and the profile's actions (`isNameBanned`) to itself and
+# only hands out what it makes of them, so the wrapped values are put back right after it does.
+[[native.mixin]]
+id = "on_get_user_properties"
+target = "horizon_client::game::remote::polling::Game<'_>::poll_remote_turn"
+kind = "AFTER_CALL"
+selector = "crate::title::apply_fetched_account_properties"
+require = 1
+ordinal = 0
+result = "()"
+helper = "src/mixins/mixin_minecraft/on_get_user_properties.rs"
+bindings = []
+
+[[native.mixin]]
+id = "on_get_user_properties_title"
+target = "horizon_client::game::native_hooks::Game<'_>::settle_title_toasts"
+kind = "RETURN"
+helper = "src/mixins/mixin_minecraft/on_get_user_properties_title.rs"
+bindings = [
+    { name = "value", ty = "()", value = "$value" },
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+]
