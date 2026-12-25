@@ -8,7 +8,7 @@ A port of the Fabric mod [No Chat Restrictions](https://modrinth.com/mod/no-chat
 
 **This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed under [Differences from the Fabric mod](#differences-from-the-fabric-mod).
 
-![Chat works as normal](screenshots/sent.jpg)
+![Chat works as normal](screenshots/chat.gif)
 
 ## Download
 
@@ -47,8 +47,8 @@ No Chat Restrictions makes your own game skip those checks. You join a server, p
 
 Taken in game with this port, on Minecraft 26.4.1.
 
-![Typing a message](screenshots/typing.jpg)
-*Typing a message*
+![A message, sent](screenshots/sent.jpg)
+*A message, sent*
 
 ![Chat settings](screenshots/chat_options.jpg)
 *Chat settings*
